@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKBM Daarul Amanah Wattarbiyah - Sekolah Kesetaraan Bandung</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #1b5e20;
+            --dark-green: #0d3310;
+            --light-green: #2e7d32;
+            --gold: #f9a825;
+            --light-gold: #ffc107;
+            --white: #ffffff;
+            --gray: #f5f5f5;
+            --dark: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: var(--white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .top-bar {
+            background: var(--dark-green);
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .top-bar-left {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .top-bar-left i {
+            color: var(--gold);
+            margin-right: 5px;
+        }
+
+        .top-bar-right {
+            display: flex;
+            gap: 15px;
+        }
+
+        .top-bar-right a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .top-bar-right a:hover {
+            color: var(--gold);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--white);
+            padding: 5px;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 120px;
+            background: linear-gradient(rgba(27, 94, 32, 0.8), rgba(13, 51, 16, 0.8)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3') center/cover;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-content h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+            color: var(--gold);
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--light-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-green);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--gray);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .vision-mission {
+            margin-top: 30px;
+        }
+
+        .vision-mission h4 {
+            color: var(--gold);
+            background: var(--primary-green);
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .vision-mission ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .vision-mission ul li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .vision-mission ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        /* Programs Section */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid var(--gold);
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .program-icon {
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            color: var(--white);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .program-icon i {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .program-icon h3 {
+            font-size: 24px;
+            color: var(--gold);
+        }
+
+        .program-content {
+            padding: 30px;
+        }
+
+        .program-content p {
+            margin-bottom: 15px;
+        }
+
+        .program-content ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .program-content ul li {
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .program-content ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* Features Section */
+        .features {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: var(--white);
+        }
+
+        .features .section-title h2 {
+            color: var(--white);
+        }
+
+        .features .section-title h2::after {
+            background: var(--gold);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .feature-item i {
+            font-size: 48px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .feature-item h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 80px;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+
+        .testimonial-text {
+            margin-bottom: 20px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-green), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .author-info h4 {
+            color: var(--primary-green);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--gray);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 24px;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+
+        .contact-details {
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: flex-start;
+        }
+
+        .contact-item i {
+            font-size: 24px;
+            color: var(--gold);
+            background: var(--primary-green);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-item-content h4 {
+            color: var(--primary-green);
+            margin-bottom: 5px;
+        }
+
+        .contact-item-content p {
+            color: #666;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Map Section */
+        .map {
+            padding: 0;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-green);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero {
+                margin-top: 100px;
+                padding: 60px 0;
+            }
+
+            .hero-content h2 {
+                font-size: 32px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .top-bar-left {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 5px 30px rgba(37, 211, 102, 0.7);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="top-bar-left">
+                        <span><i class="fas fa-map-marker-alt"></i> Jl. Cibogo Indah No.17, Cangkuang Kulon, Dayeuhkolot, Bandung</span>
+                        <span><i class="fas fa-envelope"></i> info@pkbm-daarulamanah.sch.id</span>
+                    </div>
+                    <div class="top-bar-right">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="logo.png" alt="PKBM Daarul Amanah Wattarbiyah">
+                    <div class="logo-text">
+                        <h1>PKBM DAARUL AMANAH</h1>
+                        <p>WATTARBIYAH BANDUNG</p>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#programs">Program</a></li>
+                    <li><a href="#features">Keunggulan</a></li>
+                    <li><a href="#testimonials">Testimoni</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>PKBM Daarul Amanah Wattarbiyah</h2>
+                <p>Sekolah Kesetaraan Berkualitas untuk Masa Depan Gemilang<br>
+                Paket A, Paket B, dan Paket C Terakreditasi</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Daftar Sekarang</a>
+                    <a href="#about" class="btn btn-secondary">Pelajari Lebih Lanjut</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang Kami</h2>
+                <p>Mengenal lebih dekat PKBM Daarul Amanah Wattarbiyah</p>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3" alt="Tentang PKBM">
+                </div>
+                <div class="about-text">
+                    <h3>Pusat Kegiatan Belajar Masyarakat yang Terpercaya</h3>
+                    <p>PKBM (Pusat Kegiatan Belajar Masyarakat) Daarul Amanah Wattarbiyah adalah lembaga pendidikan non-formal yang berkomitmen untuk memberikan akses pendidikan berkualitas bagi masyarakat yang tidak dapat menempuh jalur pendidikan formal.</p>
+                    <p>Berlokasi di Jl. Cibogo Indah No.17, Cangkuang Kulon, Kec. Dayeuhkolot, Kabupaten Bandung, kami hadir untuk melayani masyarakat sekitar dan wilayah Bandung Raya dengan program pendidikan kesetaraan yang terakreditasi.</p>
+                    
+                    <div class="vision-mission">
+                        <h4><i class="fas fa-eye"></i> Visi</h4>
+                        <p>Menjadi lembaga pendidikan kesetaraan yang unggul, berkarakter, dan menghasilkan lulusan yang kompeten serta berdaya saing tinggi.</p>
+                        
+                        <h4><i class="fas fa-bullseye"></i> Misi</h4>
+                        <ul>
+                            <li>Menyelenggarakan pendidikan kesetaraan yang berkualitas dan terjangkau</li>
+                            <li>Mengembangkan potensi peserta didik secara optimal</li>
+                            <li>Menanamkan nilai-nilai keimanan dan ketaqwaan</li>
+                            <li>Membekali keterampilan hidup (life skills) yang relevan</li>
+                            <li>Membangun kemitraan dengan berbagai pihak untuk kemajuan pendidikan</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs" id="programs">
+        <div class="container">
+            <div class="section-title">
+                <h2>Program Pendidikan</h2>
+                <p>Pilih program pendidikan yang sesuai dengan kebutuhan Anda</p>
+            </div>
+            <div class="programs-grid">
+                <!-- Paket A -->
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-elementary"></i>
+                        <i class="fas fa-child"></i>
+                        <h3>Paket A</h3>
+                    </div>
+                    <div class="program-content">
+                        <p><strong>Setara SD/MI</strong></p>
+                        <p>Program pendidikan dasar untuk peserta didik yang ingin menyelesaikan pendidikan tingkat dasar.</p>
+                        <ul>
+                            <li>Durasi: 3-4 tahun</li>
+                            <li>Usia: 7-12 tahun</li>
+                            <li>Ijazah setara SD</li>
+                            <li>Kurikulum Kemendikbud</li>
+                            <li>Jadwal fleksibel</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary" style="margin-top: 20px; display: inline-block;">Daftar Paket A</a>
+                    </div>
+                </div>
+
+                <!-- Paket B -->
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-book-reader"></i>
+                        <h3>Paket B</h3>
+                    </div>
+                    <div class="program-content">
+                        <p><strong>Setara SMP/MTs</strong></p>
+                        <p>Program pendidikan menengah pertama untuk melanjutkan ke jenjang yang lebih tinggi.</p>
+                        <ul>
+                            <li>Durasi: 3 tahun</li>
+                            <li>Usia: 13-15 tahun</li>
+                            <li>Ijazah setara SMP</li>
+                            <li>Persiapan UN/PKK</li>
+                            <li>Bimbingan belajar intensif</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary" style="margin-top: 20px; display: inline-block;">Daftar Paket B</a>
+                    </div>
+                </div>
+
+                <!-- Paket C -->
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Paket C</h3>
+                    </div>
+                    <div class="program-content">
+                        <p><strong>Setara SMA/MA</strong></p>
+                        <p>Program pendidikan menengah atas dengan peminatan IPA dan IPS.</p>
+                        <ul>
+                            <li>Durasi: 3 tahun</li>
+                            <li>Usia: 16-18 tahun</li>
+                            <li>Ijazah setara SMA</li>
+                            <li>Peminatan IPA & IPS</li>
+                            <li>Persiapan kuliah & kerja</li>
+                            <li>Keterampilan vokasional</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary" style="margin-top: 20px; display: inline-block;">Daftar Paket C</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mengapa Memilih Kami?</h2>
+                <p>Keunggulan PKBM Daarul Amanah Wattarbiyah</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Terakreditasi</h3>
+                    <p>Program pendidikan kami telah terakreditasi dan diakui pemerintah</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Tenaga Pengajar Profesional</h3>
+                    <p>Dididik oleh guru-guru berpengalaman dan berkompeten di bidangnya</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-clock"></i>
+                    <h3>Jadwal Fleksibel</h3>
+                    <p>Waktu belajar yang dapat disesuaikan dengan kesibukan Anda</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Biaya Terjangkau</h3>
+                    <p>Biaya pendidikan yang terjangkau dengan berbagai kemudahan</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-laptop"></i>
+                    <h3>Fasilitas Lengkap</h3>
+                    <p>Ruang belajar nyaman dan fasilitas pendukung yang memadai</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-users"></i>
+                    <h3>Kelas Kecil</h3>
+                    <p>Rasio guru dan siswa yang ideal untuk pembelajaran optimal</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-toolbox"></i>
+                    <h3>Keterampilan Hidup</h3>
+                    <p>Pembekalan life skills untuk kemandirian setelah lulus</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-mosque"></i>
+                    <h3>Pendidikan Karakter</h3>
+                    <p>Penanaman nilai-nilai akhlak mulia dan keagamaan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Testimoni Alumni</h2>
+                <p>Apa kata mereka tentang PKBM Daarul Amanah Wattarbiyah</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Alhamdulillah, berkat bimbingan para guru di PKBM Daarul Amanah, saya bisa menyelesaikan pendidikan Paket C dan sekarang melanjutkan kuliah di Universitas. Terima kasih atas ilmu dan motivasinya!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AR</div>
+                        <div class="author-info">
+                            <h4>Ahmad Rizki</h4>
+                            <p>Alumni Paket C 2023<br>Mahasiswa UIN Sunan Gunung Djati</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Saya sangat bersyukur bisa belajar di sini. Jadwalnya fleksibel sehingga saya bisa sambil bekerja. Gurunya juga sangat sabar dan supportive. Recommended banget!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SF</div>
+                        <div class="author-info">
+                            <h4>Siti Fatimah</h4>
+                            <p>Alumni Paket C 2022<br>Karyawan Swasta</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Anak saya belajar Paket B di sini dan hasilnya sangat memuaskan. Nilai UN-nya bagus dan sekarang lancar melanjutkan ke Paket C. Terima kasih PKBM Daarul Amanah!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">BS</div>
+                        <div class="author-info">
+                            <h4>Bapak Suparman</h4>
+                            <p>Orang Tua Siswa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+                <p>Silakan hubungi kami untuk informasi lebih lanjut</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Informasi Kontak</h3>
+                    <p>Kami siap melayani pertanyaan dan pendaftaran Anda. Jangan ragu untuk menghubungi kami melalui kontak di bawah ini:</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="contact-item-content">
+                                <h4>Alamat</h4>
+                                <p>Jl. Cibogo Indah No.17<br>
+                                Cangkuang Kulon, Kec. Dayeuhkolot<br>
+                                Kabupaten Bandung, Jawa Barat 40239</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div class="contact-item-content">
+                                <h4>Telepon/WhatsApp</h4>
+                                <p>+62 812-3456-7890<br>
+                                +62 823-4567-8901</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div class="contact-item-content">
+                                <h4>Email</h4>
+                                <p>info@pkbm-daarulamanah.sch.id<br>
+                                pkbm.daarulamanah@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div class="contact-item-content">
+                                <h4>Jam Operasional</h4>
+                                <p>Senin - Jumat: 08.00 - 16.00 WIB<br>
+                                Sabtu: 08.00 - 12.00 WIB</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 style="color: var(--primary-green); margin-bottom: 20px; font-size: 24px;">Formulir Pendaftaran/Informasi</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" name="name" required placeholder="Masukkan nama lengkap Anda">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="contoh@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Nomor Telepon/WhatsApp</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="08xx-xxxx-xxxx">
+                        </div>
+                        <div class="form-group">
+                            <label for="program">Program yang Diminati</label>
+                            <input type="text" id="program" name="program" placeholder="Paket A / Paket B / Paket C">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Pesan</label>
+                            <textarea id="message" name="message" placeholder="Tulis pesan atau pertanyaan Anda di sini..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.1234567890123!2d107.61234567890123!3d-6.987654321098765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNTknMTUuNiJTIDEwN8KwMzYnNDQuNCJF!5e0!3m2!1sid!2sid!4v1234567890123!5m2!1sid!2sid" 
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PKBM Daarul Amanah Wattarbiyah</h3>
+                    <p>Pusat Kegiatan Belajar Masyarakat yang berkomitmen memberikan pendidikan berkualitas untuk masyarakat.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Program</h3>
+                    <ul>
+                        <li><a href="#">Paket A (Setara SD)</a></li>
+                        <li><a href="#">Paket B (Setara SMP)</a></li>
+                        <li><a href="#">Paket C (Setara SMA)</a></li>
+                        <li><a href="#">Keterampilan</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Tautan Cepat</h3>
+                    <ul>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#programs">Program</a></li>
+                        <li><a href="#features">Keunggulan</a></li>
+                        <li><a href="#testimonials">Testimoni</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p>
+                        <i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--gold);"></i>
+                        Jl. Cibogo Indah No.17, Cangkuang Kulon, Dayeuhkolot, Bandung 40239
+                    </p>
+                    <p>
+                        <i class="fas fa-phone" style="margin-right: 10px; color: var(--gold);"></i>
+                        +62 812-3456-7890
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope" style="margin-right: 10px; color: var(--gold);"></i>
+                        info@pkbm-daarulamanah.sch.id
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 PKBM Daarul Amanah Wattarbiyah. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: var(--gold);"></i> for Education</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/6281234567890" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form Submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Terima kasih! Pesan Anda telah terkirim. Kami akan segera menghubungi Anda.');
+            this.reset();
+        });
+
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Scroll Animation
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.2)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
